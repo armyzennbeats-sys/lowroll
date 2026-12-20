@@ -60,17 +60,17 @@ juce::AudioProcessorValueTreeState::ParameterLayout LowRollProcessor::createLayo
     layout.add (std::make_unique<AudioParameterBool>   (ParameterID { "synth", 1 }, "Built-in synth", true));
     layout.add (std::make_unique<AudioParameterChoice> (ParameterID { "wave", 1 }, "Sound", StringArray { "Saw", "Square", "Saw + Sub", "Sine + Click", "808", "Log Drum" }, 2));
     layout.add (std::make_unique<AudioParameterFloat>  (ParameterID { "cutoff", 1 }, "Cutoff", NormalisableRange<float> (40.f, 8000.f, 0.f, 0.3f), 350.f,
-                                                         AudioParameterFloatAttributes().withLabel ("Hz")));
+                                                         AudioParameterFloatAttributes().withStringFromValueFunction ([] (float v, int) { return v >= 1000.f ? String (v / 1000.f, 1) + " kHz" : String (roundToInt (v)) + " Hz"; })));
     layout.add (std::make_unique<AudioParameterFloat>  (ParameterID { "reso", 1 }, "Resonance", NormalisableRange<float> (0.f, 1.f), 0.35f, pct));
     layout.add (std::make_unique<AudioParameterFloat>  (ParameterID { "envamt", 1 }, "Env amount", NormalisableRange<float> (0.f, 1.f), 0.45f, pct));
     layout.add (std::make_unique<AudioParameterFloat>  (ParameterID { "decay", 1 }, "Decay", NormalisableRange<float> (0.03f, 1.5f, 0.f, 0.5f), 0.22f,
-                                                         AudioParameterFloatAttributes().withLabel ("s")));
+                                                         AudioParameterFloatAttributes().withStringFromValueFunction ([] (float v, int) { return String (roundToInt (v * 1000.f)) + " ms"; })));
     layout.add (std::make_unique<AudioParameterFloat>  (ParameterID { "sustain", 1 }, "Sustain", NormalisableRange<float> (0.f, 1.f), 0.55f, pct));
     layout.add (std::make_unique<AudioParameterFloat>  (ParameterID { "glide", 1 }, "Glide", NormalisableRange<float> (5.f, 300.f, 0.f, 0.5f), 60.f,
-                                                         AudioParameterFloatAttributes().withLabel ("ms")));
+                                                         AudioParameterFloatAttributes().withStringFromValueFunction ([] (float v, int) { return String (roundToInt (v)) + " ms"; })));
     layout.add (std::make_unique<AudioParameterFloat>  (ParameterID { "drive", 1 }, "Drive", NormalisableRange<float> (0.f, 1.f), 0.25f, pct));
     layout.add (std::make_unique<AudioParameterFloat>  (ParameterID { "volume", 1 }, "Volume", NormalisableRange<float> (-36.f, 6.f), -6.f,
-                                                         AudioParameterFloatAttributes().withLabel ("dB")));
+                                                         AudioParameterFloatAttributes().withStringFromValueFunction ([] (float v, int) { return String (v, 1) + " dB"; })));
     return layout;
 }
 

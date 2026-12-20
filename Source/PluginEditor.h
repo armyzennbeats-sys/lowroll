@@ -1,5 +1,6 @@
 #pragma once
 #include "PluginProcessor.h"
+#include "LowRollLook.h"
 
 class PatternView : public juce::Component
 {
@@ -14,7 +15,7 @@ private:
 class DragMidiButton : public juce::TextButton
 {
 public:
-    explicit DragMidiButton (LowRollProcessor& p) : juce::TextButton ("Drag MIDI"), proc (p)
+    explicit DragMidiButton (LowRollProcessor& p) : juce::TextButton ("DRAG MIDI"), proc (p)
     {
         setTooltip ("Drag onto your DAW to drop the bassline as MIDI");
     }
@@ -53,12 +54,15 @@ private:
         std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> attachment;
     };
 
-    void addKnob (Knob& k, const juce::String& paramId, const juce::String& name, juce::Colour colour);
+    void addKnob (Knob& k, const juce::String& paramId, const juce::String& name, bool soundSection);
     void addCombo (Combo& c, const juce::String& paramId, const juce::String& name);
+    void styleCaption (juce::Label& l, const juce::String& text);
+    void drawSectionHeader (juce::Graphics&, const juce::String& title, int x, int y, int width);
 
     LowRollProcessor& proc;
-    juce::LookAndFeel_V4 lnf;
+    LowRollLook look;
     juce::TooltipWindow tooltips { this, 600 };
+    juce::Image wordmark, icon;
 
     Combo style, bars, key, scale, kick, wave;
     Knob density, length, slide, swing, velocity, kickSpace, octave;
@@ -66,18 +70,17 @@ private:
     juce::Slider rollSlider;
     juce::Label rollLabel;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> rollAttachment;
-    juce::TextButton prevButton { "<" }, nextButton { ">" }, diceButton { "Roll!" }, saveButton { "Save MIDI" };
-    juce::TextButton previewButton { "Preview" };
-    juce::TextButton styleSoundButton { "Use style sound" };
-    juce::Label styleInfo;
-    int lastStyle = -1;
+    juce::TextButton prevButton { "<" }, nextButton { ">" }, generateButton { "GENERATE" }, saveButton { "SAVE MIDI" };
+    juce::TextButton previewButton { "PREVIEW" };
+    juce::TextButton styleSoundButton { "USE STYLE SOUND" };
     juce::ToggleButton fillsButton { "Fills" }, synthButton { "Built-in synth" };
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> fillsAttachment, synthAttachment;
     DragMidiButton dragButton;
     PatternView patternView;
+    juce::Label styleInfo;
     std::unique_ptr<juce::FileChooser> chooser;
-    int lastVersion = -1;
     juce::Random random;
+    int lastStyle = -1;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (LowRollEditor)
 };

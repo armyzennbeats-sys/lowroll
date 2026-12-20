@@ -38,7 +38,13 @@ juce_add_plugin(LowRoll
     COPY_PLUGIN_AFTER_BUILD FALSE
     VST3_CATEGORIES Instrument Synth Generator
     AU_MAIN_TYPE kAudioUnitType_MusicDevice
+    ICON_BIG Resources/app_icon.png
     FORMATS ${LOWROLL_FORMATS})
+
+juce_add_binary_data(LowRollAssets
+    HEADER_NAME BinaryData.h
+    NAMESPACE BinaryData
+    SOURCES Resources/wordmark.png Resources/icon.png)
 
 target_sources(LowRoll PRIVATE
     Source/Engine.cpp
@@ -53,6 +59,7 @@ target_compile_definitions(LowRoll PUBLIC
 
 target_link_libraries(LowRoll
     PRIVATE
+        LowRollAssets
         juce::juce_audio_utils
     PUBLIC
         juce::juce_recommended_config_flags
