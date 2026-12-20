@@ -1,0 +1,27 @@
+LOWROLL - house bassline generator (macOS)
+
+1. INSTALL
+   Copy LowRoll.vst3      to  ~/Library/Audio/Plug-Ins/VST3/
+   Copy LowRoll.component to  ~/Library/Audio/Plug-Ins/Components/   (optional, for Logic etc.)
+   (In Finder press Cmd+Shift+G and paste the folder path to get there.)
+
+2. ALLOW IT TO RUN
+   The plugin isn't signed with a paid Apple developer account, so macOS blocks
+   downloaded copies at first. Open Terminal and paste:
+
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/LowRoll.vst3 ~/Library/Audio/Plug-Ins/Components/LowRoll.component
+
+3. FL STUDIO
+   Options > Manage plugins > Find installed plugins (or "Find more plugins").
+   Then add it from the Channel rack: + > LowRoll.
+   Press play: the bassline loops in sync with your project.
+
+USING IT
+   Roll!       a random new bassline.  < >  step through Roll numbers.
+               Each number is always the same bassline, so note down the keepers.
+   Preview     plays the bassline while FL Studio is stopped.
+   Drag MIDI   drag it onto a pattern or the playlist to drop the notes in.
+   Save MIDI   save the bassline as a .mid file.
+   Built-in synth  turn off if you only want the MIDI output to drive another
+               synth (in FL: set the plugin's MIDI output port in its wrapper
+               settings, and the same port as input on your synth).

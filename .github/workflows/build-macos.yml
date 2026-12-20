@@ -1,0 +1,56 @@
+name: Build macOS plugin
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: |
+          cmake -B build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+
+      - name: Build
+        run: cmake --build build --config Release -j 4
+
+      - name: Sign (ad-hoc) and package
+        run: |
+          set -e
+          ART=build/LowRoll_artefacts/Release
+          mkdir -p dist/LowRoll
+          cp -R "$ART/VST3/LowRoll.vst3" dist/LowRoll/
+          cp -R "$ART/AU/LowRoll.component" dist/LowRoll/
+          cp -R "$ART/Standalone/LowRoll.app" dist/LowRoll/
+          for b in dist/LowRoll/LowRoll.vst3 dist/LowRoll/LowRoll.component dist/LowRoll/LowRoll.app; do
+            codesign --force --deep --sign - "$b"
+          done
+          cp INSTALL.txt dist/LowRoll/
+          lipo -info dist/LowRoll/LowRoll.vst3/Contents/MacOS/LowRoll
+          cd dist && ditto -c -k --keepParent LowRoll LowRoll-macOS.zip
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: LowRoll-macOS
+          path: dist/LowRoll-macOS.zip
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" dist/LowRoll-macOS.zip \
+            --title "LowRoll 1.0.${{ github.run_number }} (macOS)" \
+            --notes "Download LowRoll-macOS.zip below. See INSTALL.txt inside for setup in FL Studio." \
+            --latest
