@@ -5,7 +5,7 @@
 set -e
 
 # repo:PluginName - add new plugins here
-PLUGINS="lowroll:LowRoll lowflow:LowFlow"
+PLUGINS="lowroll:LowRoll lowflow:LowFlow cordz:Cordz"
 
 VST3="$HOME/Library/Audio/Plug-Ins/VST3"
 AU="$HOME/Library/Audio/Plug-Ins/Components"
@@ -17,7 +17,10 @@ for entry in $PLUGINS; do
   repo="${entry%%:*}"
   name="${entry##*:}"
   echo "Downloading $name..."
-  curl -fsSL -o "$TMP/$name.zip" "https://github.com/armyzennbeats-sys/$repo/releases/latest/download/$name-macOS.zip"
+  if ! curl -fsSL -o "$TMP/$name.zip" "https://github.com/armyzennbeats-sys/$repo/releases/latest/download/$name-macOS.zip"; then
+    echo "  $name could not be downloaded, skipped"
+    continue
+  fi
   ditto -x -k "$TMP/$name.zip" "$TMP/$name"
   rm -rf "$VST3/$name.vst3" "$AU/$name.component"
   cp -R "$TMP/$name/$name/$name.vst3" "$VST3/"

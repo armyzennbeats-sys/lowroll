@@ -12,7 +12,7 @@ A house bassline generator plugin (VST3 / AU / Standalone) with a built-in bass 
 
 ## Install (Mac)
 
-One command installs or updates LowRoll and LowFlow with no Apple warning:
+One command installs or updates LowRoll, LowFlow and Cordz with no Apple warning:
 
 ```
 curl -fsSL https://raw.githubusercontent.com/armyzennbeats-sys/lowroll/main/install.sh | bash

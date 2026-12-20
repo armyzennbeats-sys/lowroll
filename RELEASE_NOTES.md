@@ -6,7 +6,7 @@ Quit your DAW, open **Terminal** and paste:
 curl -fsSL https://raw.githubusercontent.com/armyzennbeats-sys/lowroll/main/install.sh | bash
 ```
 
-This installs or updates **LowRoll** and **LowFlow**. Then rescan plugins in your DAW
+This installs or updates **LowRoll**, **LowFlow** and **Cordz**. Then rescan plugins in your DAW
 (FL Studio: Options > Manage plugins > Find installed plugins).
 
 ## Manual download
