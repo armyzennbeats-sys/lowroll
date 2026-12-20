@@ -9,7 +9,7 @@ class BassSynth
 public:
     struct Params
     {
-        int   wave      = 0;      // 0 saw, 1 square, 2 saw + sub, 3 sine + click
+        int   wave      = 0;      // 0 saw, 1 square, 2 saw + sub, 3 sine + click, 4 808, 5 log drum
         float cutoff    = 400.f;  // Hz
         float resonance = 0.3f;   // 0..1
         float envAmount = 0.5f;   // 0..1, up to +6 octaves
@@ -30,7 +30,7 @@ public:
     {
         phase = subPhase = 0.0;
         ic1 = ic2 = 0.0;
-        ampEnv = filtEnv = 0.0;
+        ampEnv = filtEnv = pitchEnv = 0.0;
         stage = Stage::idle;
         currentNote = -1;
     }
@@ -44,6 +44,7 @@ public:
         {
             logFreq = target;
             filtEnv = 1.0;
+            pitchEnv = 1.0;
             stage = Stage::attack;
             vel = velocity;
         }
@@ -78,6 +79,10 @@ public:
         const double driveAmt = 1.0 + p.drive * 8.0;
         const double driveNorm = 1.0 / std::tanh (driveAmt * 0.5);
         const double sustain = std::clamp ((double) p.sustain, 0.0, 1.0);
+        const bool is808 = p.wave == 4, isLog = p.wave == 5;
+        // 808: boom drops about an octave over ~35 ms. Log drum: short woody snap down ~5 semitones.
+        const double pitchDrop = is808 ? 1.0 : isLog ? 0.42 : 0.0;
+        const double pitchCoef = std::exp (-1.0 / ((is808 ? 0.035 : 0.012) * sr));
 
         for (int i = 0; i < numSamples; ++i)
         {
@@ -99,13 +104,14 @@ public:
                     break;
             }
             filtEnv *= filtCoef;
+            pitchEnv *= pitchCoef;
 
             if (gliding)
                 logFreq = targetLogFreq + (logFreq - targetLogFreq) * glideCoef;
             else
                 logFreq = targetLogFreq;
 
-            const double freq = std::pow (2.0, logFreq);
+            const double freq = std::pow (2.0, logFreq + pitchDrop * pitchEnv);
             const double dt = std::min (0.45, freq / sr);
 
             // oscillator
@@ -131,6 +137,19 @@ public:
                     osc = std::sin (phase * 2.0 * pi) + filtEnv * filtEnv * 0.6 * ((2.0 * phase - 1.0) - polyBlep (phase, dt));
                     break;
                 }
+                case 4: // 808: sine with a little second harmonic for audibility on small speakers
+                {
+                    const double ph = phase * 2.0 * pi;
+                    osc = std::sin (ph) + 0.12 * std::sin (2.0 * ph);
+                    break;
+                }
+                case 5: // log drum: FM, modulator at 2x with a fast index envelope for the woody attack
+                {
+                    const double ph = phase * 2.0 * pi;
+                    const double index = 0.35 + 2.6 * filtEnv * filtEnv;
+                    osc = std::sin (ph + index * std::sin (2.0 * ph)) * 0.9;
+                    break;
+                }
                 default: // saw
                     osc = (2.0 * phase - 1.0) - polyBlep (phase, dt);
                     break;
@@ -142,6 +161,7 @@ public:
 
             // filter (TPT state variable lowpass)
             double fc = p.cutoff * std::pow (2.0, filtEnv * p.envAmount * 6.0) * (0.75 + 0.25 * vel);
+            if (is808 || isLog) fc = std::max (fc, 2500.0);
             fc = std::clamp (fc, 20.0, sr * 0.45);
             const double g = std::tan (pi * fc / sr);
             const double a1 = 1.0 / (1.0 + g * (g + k));
@@ -176,7 +196,7 @@ private:
     double sr = 44100.0;
     double phase = 0.0, subPhase = 0.0;
     double ic1 = 0.0, ic2 = 0.0;
-    double ampEnv = 0.0, filtEnv = 0.0;
+    double ampEnv = 0.0, filtEnv = 0.0, pitchEnv = 0.0;
     double logFreq = 7.0, targetLogFreq = 7.0;
     float vel = 0.8f;
     bool gliding = false;

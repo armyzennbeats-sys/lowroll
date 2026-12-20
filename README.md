@@ -2,7 +2,9 @@
 
 A house bassline generator plugin (VST3 / AU / Standalone) with a built-in bass synth.
 
-- 6 styles: Tech House, Latin Tech House, Minimal Deep Tech, Minimal Bass, Funk / Disco House, UK Garage
+- 10 styles: Tech House, Latin Tech House, Minimal Deep Tech, Minimal Bass, Funk / Disco House, UK Garage,
+  Amapiano, Afro House, Miami Bass, Progressive House
+- Built-in synth sounds including an 808 boom and an Amapiano log drum
 - Written around the kick: notes stay out of the kick's way
 - Density, length, slide, swing, velocity, key, scale, octave, bars, fills
 - Every Roll number is a fixed bassline you can come back to

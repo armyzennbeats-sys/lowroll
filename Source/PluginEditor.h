@@ -68,6 +68,9 @@ private:
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> rollAttachment;
     juce::TextButton prevButton { "<" }, nextButton { ">" }, diceButton { "Roll!" }, saveButton { "Save MIDI" };
     juce::TextButton previewButton { "Preview" };
+    juce::TextButton styleSoundButton { "Use style sound" };
+    juce::Label styleInfo;
+    int lastStyle = -1;
     juce::ToggleButton fillsButton { "Fills" }, synthButton { "Built-in synth" };
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> fillsAttachment, synthAttachment;
     DragMidiButton dragButton;

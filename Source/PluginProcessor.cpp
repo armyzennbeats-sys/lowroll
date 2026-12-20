@@ -58,7 +58,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout LowRollProcessor::createLayo
     layout.add (std::make_unique<AudioParameterBool>   (ParameterID { "fills", 1 }, "Fills", true));
 
     layout.add (std::make_unique<AudioParameterBool>   (ParameterID { "synth", 1 }, "Built-in synth", true));
-    layout.add (std::make_unique<AudioParameterChoice> (ParameterID { "wave", 1 }, "Sound", StringArray { "Saw", "Square", "Saw + Sub", "Sine + Click" }, 2));
+    layout.add (std::make_unique<AudioParameterChoice> (ParameterID { "wave", 1 }, "Sound", StringArray { "Saw", "Square", "Saw + Sub", "Sine + Click", "808", "Log Drum" }, 2));
     layout.add (std::make_unique<AudioParameterFloat>  (ParameterID { "cutoff", 1 }, "Cutoff", NormalisableRange<float> (40.f, 8000.f, 0.f, 0.3f), 350.f,
                                                          AudioParameterFloatAttributes().withLabel ("Hz")));
     layout.add (std::make_unique<AudioParameterFloat>  (ParameterID { "reso", 1 }, "Resonance", NormalisableRange<float> (0.f, 1.f), 0.35f, pct));

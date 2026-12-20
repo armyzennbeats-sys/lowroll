@@ -27,7 +27,7 @@ namespace lowroll
         int   key       = 9;   // 0 = C
         int   scale     = 0;
         int   octave    = 0;
-        int   kickMode  = 0;   // 0 style default, 1 four on the floor, 2 two-step, 3 none
+        int   kickMode  = 0;   // 0 style default, 1 four on the floor, 2 two-step, 3 none, 4 electro
         float kickSpace = 0.85f;
         bool  fills     = true;
     };
@@ -42,6 +42,8 @@ namespace lowroll
     Pattern generate (const Settings& s);
 
     const std::vector<std::string>& styleNames();
+    const std::vector<std::string>& styleTempos();  // typical tempo per style
+    const std::vector<std::string>& styleSounds();  // suggested built-in sound per style
     const std::vector<std::string>& scaleNames();
     const std::vector<std::string>& keyNames();
     const std::vector<std::string>& kickModeNames();

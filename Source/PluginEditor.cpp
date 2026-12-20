@@ -176,6 +176,29 @@ LowRollEditor::LowRollEditor (LowRollProcessor& p)
 
     addAndMakeVisible (patternView);
 
+    styleInfo.setFont (uiFont (11.0f));
+    styleInfo.setColour (juce::Label::textColourId, dimText);
+    styleInfo.setJustificationType (juce::Justification::centredLeft);
+    addAndMakeVisible (styleInfo);
+
+    styleSoundButton.setTooltip ("Switch the built-in synth to the sound that suits this style");
+    styleSoundButton.onClick = [this]
+    {
+        const int st = (int) proc.apvts.getRawParameterValue ("style")->load();
+        const juce::String wanted (lowroll::styleSounds()[(size_t) juce::jlimit (0, (int) lowroll::styleSounds().size() - 1, st)]);
+        if (auto* param = dynamic_cast<juce::AudioParameterChoice*> (proc.apvts.getParameter ("wave")))
+        {
+            const int idx = param->choices.indexOf (wanted);
+            if (idx >= 0)
+            {
+                param->beginChangeGesture();
+                param->setValueNotifyingHost (param->convertTo0to1 ((float) idx));
+                param->endChangeGesture();
+            }
+        }
+    };
+    addAndMakeVisible (styleSoundButton);
+
     setSize (900, 560);
     startTimerHz (30);
 }
@@ -227,6 +250,16 @@ void LowRollEditor::setRoll (int value)
 
 void LowRollEditor::timerCallback()
 {
+    const int st = (int) proc.apvts.getRawParameterValue ("style")->load();
+    if (st != lastStyle)
+    {
+        lastStyle = st;
+        const auto& tempos = lowroll::styleTempos();
+        const auto& sounds = lowroll::styleSounds();
+        if (st >= 0 && st < (int) tempos.size())
+            styleInfo.setText ("Typical tempo " + juce::String (tempos[(size_t) st]) + "   |   Suggested sound: "
+                                   + juce::String (sounds[(size_t) st]), juce::dontSendNotification);
+    }
     patternView.repaint();
     lastVersion = proc.getPatternVersion();
 }
@@ -262,9 +295,10 @@ void LowRollEditor::resized()
     nextButton.setBounds (646, 18, 28, 28);
     diceButton.setBounds (680, 18, 62, 28);
     previewButton.setBounds (w - 152, 18, 134, 28);
+    styleInfo.setBounds (360, 46, 420, 12);
 
     // pattern
-    patternView.setBounds (18, 58, w - 36, 180);
+    patternView.setBounds (18, 62, w - 36, 176);
 
     // action row
     dragButton.setBounds (18, 248, 140, 34);
@@ -293,6 +327,7 @@ void LowRollEditor::resized()
     wave.label.setBounds (18, 444, 120, 12);
     wave.box.setBounds (18, 458, 120, 28);
     synthButton.setBounds (18, 494, 140, 26);
+    styleSoundButton.setBounds (18, 524, 130, 26);
     x = 160;
     for (auto* k : { &cutoff, &reso, &envAmt, &decay, &sustain, &glide, &drive, &volume })
     {

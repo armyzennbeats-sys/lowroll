@@ -99,6 +99,35 @@ namespace
               { 0, 10 },
               { { 'r', 9 }, { 't', 3 }, { 'f', 3 }, { 's', 3 }, { '4', 2 }, { 'o', 2 } },
               0.45, 6.0, 0.15, 0.05, 0.9, 0.45, 2, 0.7 },
+            // Amapiano: log drum syncopated between the beats (classic grid 0,3,7,10,13),
+            // walking root / 3rd / 5th, octave jumps, glide between almost every note, heavy swing.
+            // Soft four-on-the-floor kick that the log drum talks around rather than avoids.
+            { { "x..x...x..x..x..", "...x..x...x..x.x", "x..x..x...xx..x.", "..x..x.x..x...x.",
+                "x...x..x..x.x...", "...x...x.xx..x..", "x..x...x.x...x.x", "x..x...x..x..xx." },
+              { 0, 4, 8, 12 },
+              { { 'r', 9 }, { 't', 4 }, { 'f', 4 }, { 'o', 4 }, { 's', 2 }, { '4', 1 } },
+              0.6, 2.0, 0.3, 0.35, 0.95, 0.35, 2, 0.35 },
+            // Afro House: four-on-the-floor, syncopated repeating motif with a 3-against-4 pull
+            // (dotted-eighth groupings), deep minor feel, glide into phrase starts, swung percussion.
+            { { "..x..x..x..x..x.", "x..x..x...x..x..", "..x..x....x..x..", ".x..x..x..x..x..",
+                "..x...x..x..x...", "...x..x...x..x.x", "x-.x..x-..x..x..", "..x..x..x...x-.." },
+              { 0, 4, 8, 12 },
+              { { 'r', 10 }, { 'f', 3 }, { 's', 3 }, { '4', 2 }, { 't', 2 }, { 'o', 2 } },
+              0.35, 2.5, 0.25, 0.1, 0.5, 0.3, 2, 0.85 },
+            // Miami Bass: the bass IS the 808 kick - long booming notes on a broken electro
+            // kick pattern, simple and root-heavy with octave and pitch moves.
+            { { "x-----x---x-----", "x-----x---x---x-", "x--x--x---x-----", "x-----x-x-x-----",
+                "x-----x---x--x--", "x---------x-x---", "x-----x---x-x-x-", "x--x------x--x--" },
+              { 0, 6, 10 },
+              { { 'r', 14 }, { 'o', 3 }, { 's', 2 }, { 'f', 2 }, { '4', 1 } },
+              0.3, 8.0, 0.05, 0.2, 0.4, 0.1, 1, 0.0 },
+            // Progressive House: driving four-on-the-floor, staccato offbeat and rolling 16ths
+            // between the kicks, the 3/16 + 3/16 + 2/16 syncopation, mostly one note with octaves.
+            { { ".xxx.xxx.xxx.xxx", "..x...x...x...x.", "..xx..xx..xx..xx", "x..x..x.x..x..x.",
+                ".xx..xx..xx..xx.", "..x..x.x..x..x.x", ".xxx.xxx.xxx.x.x", "..x.x.x...x.x.x." },
+              { 0, 4, 8, 12 },
+              { { 'r', 14 }, { 'o', 4 }, { 'f', 2 }, { 's', 1 }, { 't', 1 } },
+              0.25, 1.0, 0.05, 0.3, 0.15, 0.0, 2, 0.95 },
         };
         return s;
     }
@@ -385,10 +414,12 @@ Pattern generate (const Settings& s)
         case 1:  kick = { 0, 4, 8, 12 }; break;
         case 2:  kick = { 0, 10 }; break;
         case 3:  kick = {}; break;
+        case 4:  kick = { 0, 6, 10 }; break;
         default: kick = style.kick; break;
     }
     // The knob sets how much space you want; the style decides how strictly it applies
-    const double kickSpace = s.kickSpace * (0.5 + 0.5 * style.kickSpace);
+    // (a style with 0 - Miami Bass - puts the bass on the kick, since its bass IS the 808 kick)
+    const double kickSpace = s.kickSpace * std::sqrt (style.kickSpace);
 
     struct Bar { std::vector<Ev> events; std::string tag; bool fill; };
     std::vector<Bar> phrase;
@@ -483,7 +514,24 @@ Pattern generate (const Settings& s)
 const std::vector<std::string>& styleNames()
 {
     static const std::vector<std::string> v = { "Tech House", "Latin Tech House", "Minimal Deep Tech",
-                                                "Minimal Bass", "Funk / Disco House", "UK Garage" };
+                                                "Minimal Bass", "Funk / Disco House", "UK Garage",
+                                                "Amapiano", "Afro House", "Miami Bass", "Progressive House" };
+    return v;
+}
+
+const std::vector<std::string>& styleTempos()
+{
+    static const std::vector<std::string> v = { "124-128 BPM", "124-127 BPM", "120-125 BPM", "124-128 BPM",
+                                                "118-124 BPM", "130-135 BPM", "110-115 BPM", "118-122 BPM",
+                                                "128-132 BPM", "122-128 BPM" };
+    return v;
+}
+
+const std::vector<std::string>& styleSounds()
+{
+    // Which built-in synth sound suits each style
+    static const std::vector<std::string> v = { "Saw + Sub", "Saw + Sub", "Sine + Click", "Square", "Saw",
+                                                "Saw + Sub", "Log Drum", "Saw + Sub", "808", "Saw" };
     return v;
 }
 
@@ -502,7 +550,8 @@ const std::vector<std::string>& keyNames()
 
 const std::vector<std::string>& kickModeNames()
 {
-    static const std::vector<std::string> v = { "Style default", "Four on the floor", "2-step (garage)", "No kick" };
+    static const std::vector<std::string> v = { "Style default", "Four on the floor", "2-step (garage)", "No kick",
+                                                "Electro (808)" };
     return v;
 }
 }
