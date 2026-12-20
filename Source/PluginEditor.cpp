@@ -34,7 +34,7 @@ void PatternView::paint (juce::Graphics& g)
     auto roll = area.withTrimmedTop (kickRow + 4.0f);
     for (int s = 0; s <= steps; ++s)
     {
-        const float x = area.getX() + s * stepW;
+        const float x = area.getX() + (float) s * stepW;
         g.setColour (s % 16 == 0 ? juce::Colour (0xff4a4a56) : s % 4 == 0 ? juce::Colour (0xff32323c) : juce::Colour (0xff25252c));
         g.drawVerticalLine ((int) x, roll.getY(), roll.getBottom());
         if (s < steps)
@@ -60,7 +60,7 @@ void PatternView::paint (juce::Graphics& g)
     {
         const float x = roll.getX() + (float) (n.start / beats) * roll.getWidth();
         const float w = std::max (3.0f, (float) (n.length / beats) * roll.getWidth() - 1.0f);
-        const float y = roll.getBottom() - (n.pitch - lo + 1) * rowH;
+        const float y = roll.getBottom() - (float) (n.pitch - lo + 1) * rowH;
         auto c = n.slide ? accent2 : accent;
         g.setColour (c.withAlpha (n.ghost ? 0.45f : 0.4f + 0.6f * n.velocity));
         g.fillRoundedRectangle (x, y, w, std::max (3.0f, rowH - 1.0f), 2.0f);
