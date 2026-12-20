@@ -1,7 +1,7 @@
 #!/bin/bash
 # Installs (or updates) every LowRoll-family plugin on this Mac, with no Apple warning.
 # Files downloaded by curl are never flagged by macOS, unlike browser downloads.
-# Usage:  curl -fsSL https://raw.githubusercontent.com/armyzennbeats-sys/lowroll/main/install.sh | bash
+# Usage:  curl -fsSL https://raw.githubusercontent.com/armyzennbeats-sys/lowflow/main/install.sh | bash
 set -e
 
 # repo:PluginName - add new plugins here
@@ -33,6 +33,21 @@ done
 for f in "$HOME/Downloads"/*/*.vst3 "$HOME/Downloads"/*.vst3; do
   [ -e "$f" ] && xattr -cr "$f" 2>/dev/null || true
 done
+
+# Older copies in the Mac-wide folder (/Library) win over the new ones in FL Studio; remove them.
+OLD=""
+for entry in $PLUGINS; do
+  name="${entry##*:}"
+  for f in "/Library/Audio/Plug-Ins/VST3/$name.vst3" "/Library/Audio/Plug-Ins/Components/$name.component"; do
+    [ -e "$f" ] && OLD="$OLD $f"
+  done
+done
+if [ -n "$OLD" ]; then
+  echo ""
+  echo "Removing old copies from the Mac-wide plug-in folder:$OLD"
+  echo "macOS will ask for your Mac login password (nothing shows while you type)."
+  sudo rm -rf $OLD < /dev/tty && echo "  old copies removed" || echo "  could not remove them; see INSTALL.txt"
+fi
 
 killall -9 AudioComponentRegistrar 2>/dev/null || true
 echo ""
