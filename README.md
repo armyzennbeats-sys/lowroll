@@ -10,6 +10,14 @@ A house bassline generator plugin (VST3 / AU / Standalone) with a built-in bass 
 - Every Roll number is a fixed bassline you can come back to
 - Plays in sync with your DAW, outputs MIDI, and drags out as a MIDI file
 
+## Install (Mac)
+
+One command installs or updates LowRoll and LowFlow with no Apple warning:
+
+```
+curl -fsSL https://raw.githubusercontent.com/armyzennbeats-sys/lowroll/main/install.sh | bash
+```
+
 ## Download
 
 Every push to `main` builds the plugin on GitHub's macOS machines. Get the newest build from

@@ -104,5 +104,5 @@ jobs:
         run: |
           gh release create "v1.0.${{ github.run_number }}" dist/LowRoll-macOS.zip \
             --title "LowRoll 1.0.${{ github.run_number }} (macOS)" \
-            --notes "Download LowRoll-macOS.zip below. See INSTALL.txt inside for setup in FL Studio." \
+            --notes-file RELEASE_NOTES.md \
             --latest

@@ -1,5 +1,11 @@
 LOWROLL - house bassline generator (macOS)
 
+EASIEST INSTALL (no Apple warning, installs LowRoll + LowFlow): quit FL Studio, open Terminal and paste:
+
+curl -fsSL https://raw.githubusercontent.com/armyzennbeats-sys/lowroll/main/install.sh | bash
+
+OR INSTALL BY HAND:
+
 1. INSTALL
    Copy LowRoll.vst3      to  ~/Library/Audio/Plug-Ins/VST3/
    Copy LowRoll.component to  ~/Library/Audio/Plug-Ins/Components/   (optional, for Logic etc.)
