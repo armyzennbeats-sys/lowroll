@@ -22,12 +22,18 @@ OR INSTALL BY HAND:
    Then add it from the Channel rack: + > LowRoll.
    Press play: the bassline loops in sync with your project.
 
-USING IT
-   Roll!       a random new bassline.  < >  step through Roll numbers.
-               Each number is always the same bassline, so note down the keepers.
-   Preview     plays the bassline while FL Studio is stopped.
-   Drag MIDI   drag it onto a pattern or the playlist to drop the notes in.
-   Save MIDI   save the bassline as a .mid file.
-   Built-in synth  turn off if you only want the MIDI output to drive another
-               synth (in FL: set the plugin's MIDI output port in its wrapper
-               settings, and the same port as input on your synth).
+USING IT (v2)
+   STYLE        10 genres, each tuned from research (docs/GENRES.md). Picking one also sets its swing and feel.
+   ROLL IT      a new bassline.  < >  step through roll numbers. Same number = same bassline, every time.
+   CHORDS       the bassline follows your chords, not just the key:
+                - pick a progression from the menu (the top ones suit the style you picked), or
+                - drop an audio loop (WAV, AIFF, FLAC, MP3) or a MIDI file anywhere on LowRoll, or press LOAD LOOP:
+                  LowRoll finds the tempo, key and every chord change. Set FL to the tempo it shows.
+                - click any chord to change it (alternatives, other roots, bass note).
+   FOLLOW       play chords into LowRoll (in FL: put chords in LowRoll's own piano roll) and the bass follows them live.
+   SIMPLE/COMPLEX  roots and octaves only ... up to fifths, thirds, sevenths and notes that lead into the next chord.
+   ROLLS        quick double hits.   KICK SPACE  how far the bass keeps out of the kick's way.
+   SPEEDOMETER  your FL tempo; the lime band is where the chosen style usually sits.
+   DRAG MIDI / DRAG CHORDS / DRAG AUDIO   drag the bassline, its chords, or the bassline as audio onto FL.
+   PREVIEW      hear it while FL is stopped.   SIZE  window size.
+   Timing comes from FL's own song position: it stays on the beat through tempo changes, loops and time signatures.

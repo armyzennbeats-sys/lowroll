@@ -1,5 +1,7 @@
 # LowRoll
 
+v2: chord-aware basslines (progressions, dropped audio/MIDI analysis, live chord following), 10 researched genres, sample-accurate DAW sync. Genre notes: docs/GENRES.md.
+
 A house bassline generator plugin (VST3 / AU / Standalone) with a built-in bass synth.
 
 - 10 styles: Tech House, Latin Tech House, Minimal Deep Tech, Minimal Bass, Funk / Disco House, UK Garage,

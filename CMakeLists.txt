@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(LowRoll VERSION 1.0.0 LANGUAGES C CXX)
+project(LowRoll VERSION 2.0.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -44,10 +44,13 @@ juce_add_plugin(LowRoll
 juce_add_binary_data(LowRollAssets
     HEADER_NAME BinaryData.h
     NAMESPACE BinaryData
-    SOURCES Resources/wordmark.png Resources/icon.png)
+    SOURCES Resources/wordmark.png Resources/icon.png
+            Resources/fonts/Yellowtail-Regular.ttf)
 
 target_sources(LowRoll PRIVATE
     Source/Engine.cpp
+    Source/Harmony.cpp
+    Source/Analyzer.cpp
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp)
 
@@ -55,12 +58,14 @@ target_compile_definitions(LowRoll PUBLIC
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0
-    JUCE_VST3_EMULATE_MIDI_CC_WITH_PARAMETERS=0)
+    JUCE_VST3_EMULATE_MIDI_CC_WITH_PARAMETERS=0
+    JUCE_USE_MP3AUDIOFORMAT=1)
 
 target_link_libraries(LowRoll
     PRIVATE
         LowRollAssets
         juce::juce_audio_utils
+        juce::juce_dsp
     PUBLIC
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
