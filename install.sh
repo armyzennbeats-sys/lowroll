@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installs (or updates) every LowRoll-family plugin on this Mac, with no Apple warning.
+# Installs (or updates) every World Is Bond plugin on this Mac, with no Apple warning.
 # Files downloaded by curl are never flagged by macOS, unlike browser downloads.
 # Usage:  curl -fsSL https://raw.githubusercontent.com/armyzennbeats-sys/lowflow/main/install.sh | bash
 set -e

@@ -26,7 +26,7 @@ endif()
 
 juce_add_plugin(LowRoll
     PRODUCT_NAME "LowRoll"
-    COMPANY_NAME "LowRoll"
+    COMPANY_NAME "World Is Bond"
     BUNDLE_ID "com.lowroll.bassline"
     PLUGIN_MANUFACTURER_CODE Lwrl
     PLUGIN_CODE LwR1

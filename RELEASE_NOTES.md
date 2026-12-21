@@ -1,3 +1,5 @@
+Plugins are now listed under the vendor name **World Is Bond** in your DAW (Logic: AU Instruments > World Is Bond). Existing projects keep working.
+
 ## LOWROLL 2.0
 - **Chord aware**: the bassline follows a chord progression, not just the key. Pick one of 17 progressions,
   drop an audio loop or MIDI file to find its chords (tempo, key, every chord change, with alternatives), edit
