@@ -5,7 +5,7 @@
 set -e
 
 # repo:PluginName - add new plugins here
-PLUGINS="lowroll:LowRoll lowflow:LowFlow cordz:Cordz thedrop:TheDrop"
+PLUGINS="lowroll:LowRoll lowflow:LowFlow cordz:Cordz thedrop:TheDrop carve:CARVE"
 
 VST3="$HOME/Library/Audio/Plug-Ins/VST3"
 AU="$HOME/Library/Audio/Plug-Ins/Components"
